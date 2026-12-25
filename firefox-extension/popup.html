@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMS Token Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="title-row">
+      <img src="icon.svg" alt="" class="logo">
+      <div>
+        <h1>LMS Token Helper</h1>
+        <p class="subtitle">Токены и cookies текущей вкладки</p>
+      </div>
+    </div>
+    <span id="status-badge" class="badge badge-neutral">Проверка...</span>
+  </header>
+
+  <main class="content">
+    <div id="not-web-notice" class="notice hidden">
+      <p>Откройте авторизованную вкладку LMS-платформы по протоколу <code>https://</code>, чтобы прочитать токены из <code>localStorage</code>.</p>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="label">Refresh Token (для бота)</span>
+        <span id="refresh-source" class="meta">—</span>
+      </div>
+      <div id="refresh-preview" class="code-box empty">Не найден</div>
+      <button id="copy-refresh-btn" class="btn btn-primary" type="button" disabled>
+        Скопировать Refresh Token
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="label">Access Token (JWT)</span>
+        <span id="access-source" class="meta">—</span>
+      </div>
+      <div id="access-preview" class="code-box empty">Не найден</div>
+      <button id="copy-access-btn" class="btn btn-secondary" type="button" disabled>
+        Скопировать Access Token
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="label">Cookies текущего домена</span>
+        <span id="cookies-count" class="meta">0 шт.</span>
+      </div>
+      <div id="cookies-preview" class="code-box code-box-scroll empty">Cookies не найдены</div>
+      <button id="copy-cookies-btn" class="btn btn-secondary" type="button" disabled>
+        Скопировать Cookie-строку
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Локальное расширение</span>
+    <button id="refresh-btn" class="link-btn" type="button">Обновить</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

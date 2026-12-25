@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+target/
+data/
+firefox-extension/
+.idea/
+.vscode/
+*.log
+*.md
+*.h2.db
+*.mv.db
+*.trace.db

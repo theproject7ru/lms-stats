@@ -1,0 +1,11 @@
+services:
+  lms-stats:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lms-stats
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
